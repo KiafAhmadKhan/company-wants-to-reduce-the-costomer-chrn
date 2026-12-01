@@ -1,30 +1,54 @@
-###'''A tele Comnication company wants to reduce the costomer chrn,
-### by identifing the costomer risk of leaving.
-### they have a historical behaviour and want to predict which costomer are mostly like to churn.'''
-import numpy as np
-import pandas as pd
-from sklearn.model_selection import train_test_split
-from sklearn.svm import SVC
-from sklearn.metrics import accuracy_score , classification_report 
-data={'age':[18,23,28,32,37,42,47,52,57],'monthly_charges':[77,95,65,41,54,55,44,99,66],'churn':[1,0,1,0,1,0,1,0,1]}
-df=pd.DataFrame(data)
-# print(df)
-x=df[['age','monthly_charges']]
-y=df['churn']
-x_train,x_test,y_train,y_test=train_test_split(x,y,test_size=0.2,random_state=42)
-SVC_model1=SVC(kernel='linear',C=1.0) ##default regularization parameter = 1.0
-SVC_model1.fit(x_train,y_train)
-y_pred=SVC_model1.predict(x_test)
-accruracy1=accuracy_score(y_test,y_pred)
-print(accruracy1)
-report= classification_report(y_test,y_pred)
-print(report)
-name=input('enter costommer name:')
-user_age=float(input('enter costomer age:'))
-user_monthly_charges=float(input('enter monthly charges on rechage:'))
-user_input_data= np.array([[user_age,user_monthly_charges]])
-pridiction= SVC_model1.predict(user_input_data)
-if pridiction[0]==0:
-    print('costomer stay')
-else:
-    print('coustomer will not stay')
+<div align="center">
+  <h1>📉 Telecom Customer Churn Prediction (SVM)</h1>
+  <p>A supervised Machine Learning classification model built with <b>Scikit-Learn</b> using a <b>Support Vector Machine (Linear SVC)</b> to identify telecom customers at risk of churning based on their <b>Age</b> and <b>Monthly Charges</b>.</p>
+
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/Scikit--Learn-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white" />
+  <img src="https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white" />
+  <img src="https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white" />
+  <img src="https://img.shields.io/badge/Algorithm-Linear_SVM-FF2E2E?style=for-the-badge" />
+</div>
+
+---
+
+## 🎯 Problem Statement
+
+A telecommunication company wants to reduce customer churn by identifying customers who are most likely to leave. Using historical customer attributes—**Age** and **Monthly Charges**—the model predicts whether a customer will **stay (`0`)** or **churn (`1`)**.
+
+---
+
+## ⚙️ How It Works
+
+1. **Data Preparation:** Loads customer records (`age`, `monthly_charges`, `churn`) into a Pandas DataFrame.
+2. **Train-Test Split:** Splits the dataset into 80% training and 20% testing sets (`random_state=42`).
+3. **Model Training & Evaluation:** Trains a Linear Support Vector Classifier (`SVC(kernel='linear', C=1.0)`) and evaluates performance using `accuracy_score` and `classification_report`.
+4. **Interactive Prediction:** Takes a customer's name, age, and monthly recharge charges via terminal input and predicts whether the customer will stay or churn.
+
+---
+
+## 🛠️ Tech Stack
+
+- **Language:** Python 3
+- **Libraries:** `numpy`, `pandas`, `scikit-learn` (`SVC`, `train_test_split`, `accuracy_score`, `classification_report`)
+
+---
+
+## 🚀 Installation & Usage
+
+```bash
+git clone [https://github.com/KiafAhmadKhan/company-wants-to-reduce-the-costomer-chrn.git](https://github.com/KiafAhmadKhan/company-wants-to-reduce-the-costomer-chrn.git)
+cd company-wants-to-reduce-the-costomer-chrn
+pip install numpy pandas scikit-learn
+python main.py
+
+(Replace main.py with your actual .py filename.)
+
+Example Input
+Plaintext
+enter costommer name: Rahul
+enter costomer age: 30
+enter monthly charges on rechage: 70
+coustomer will not stay
+
+👨‍💻 Author
+Kaif Ahmad Khan
